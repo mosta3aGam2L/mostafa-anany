@@ -1,0 +1,647 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mostafa Anany</title>
+
+<style>
+/* Layout: one scrolling page, sticky header with jump links, dark-first with a light mode toggle. */
+:root {
+    color-scheme: dark;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --accent: #f5b942;
+    --accent-ink: #1a1204;
+    --text: #f5f5f4;
+    --muted: #a8a29e;
+    --border: #292524;
+    --tag-bg: #2a2110;
+    --chip: #1c1917;
+    --ph-bg: #141414;
+}
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        --bg: #faf9f7;
+        --surface: #ffffff;
+        --accent: #a16207;
+        --accent-ink: #ffffff;
+        --text: #1c1917;
+        --muted: #57534e;
+        --border: #e7e5e4;
+        --tag-bg: #fef3c7;
+        --chip: #f5f5f4;
+        --ph-bg: #f5f5f4;
+    }
+}
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --accent: #a16207;
+    --accent-ink: #ffffff;
+    --text: #1c1917;
+    --muted: #57534e;
+    --border: #e7e5e4;
+    --tag-bg: #fef3c7;
+    --chip: #f5f5f4;
+    --ph-bg: #f5f5f4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+h1 span, .logo span, .skills span, .tag { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 5%;
+}
+.bar {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px 24px;
+    flex-wrap: wrap;
+}
+.logo { font-size: 25px; font-weight: bold; }
+nav { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+nav a { color: var(--muted); font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.theme-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.container { width: 90%; max-width: 1100px; margin: auto; }
+
+.page { padding: 80px 0; scroll-margin-top: 84px; border-top: 1px solid var(--border); }
+.page:first-child { border-top: 0; padding-top: 56px; }
+
+h1 { font-size: clamp(30px, 5vw, 48px); margin-bottom: 25px; line-height: 1.15; }
+h2 { font-size: 23px; margin-bottom: 15px; }
+h3 { color: var(--muted); margin-bottom: 12px; }
+p { color: var(--muted); margin-bottom: 15px; }
+
+.eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 2px; margin-bottom: 12px; }
+
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 45px; }
+.hero-text { flex: 1; min-width: 0; }
+.hero-text h2 { color: var(--accent); }
+.hero-image { width: 300px; flex-shrink: 0; }
+.hero-image img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--border); }
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin: 10px 8px 0 0;
+}
+.btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.grid .card { margin-bottom: 0; }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.btn-row .btn { margin: 0; padding: 9px 16px; font-size: 14px; }
+
+.tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+.skills span {
+    background: var(--chip);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.media { width: 100%; height: auto; display: block; border-radius: 10px; margin-bottom: 18px; background: var(--ph-bg); }
+
+.media-link { display: block; }
+.title-link:hover { color: var(--accent); }
+.text-link { color: var(--accent); display: inline-block; margin-top: 8px; }
+.contact-list a { color: var(--accent); overflow-wrap: anywhere; }
+
+
+.social { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+.icon-btn {
+    width: 56px; height: 56px;
+    display: grid; place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--text);
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.icon-btn svg { width: 26px; height: 26px; }
+
+footer { border-top: 1px solid var(--border); text-align: center; padding: 22px; color: var(--muted); }
+
+@media (max-width: 960px) {
+    .grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 750px) {
+    .grid.three { grid-template-columns: 1fr; }
+    .page { padding: 56px 0; scroll-margin-top: 100px; }
+    .hero { flex-direction: column-reverse; align-items: stretch; }
+    .hero-image { width: 100%; max-width: 320px; }
+    .grid { grid-template-columns: 1fr; }
+    nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; order: 3; padding-bottom: 2px; }
+    nav a { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .btn, .theme-btn, nav a { transition: color .15s, border-color .15s; }
+}
+
+/* ---- polish ---- */
+header { background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.logo { letter-spacing: .5px; }
+
+#home { position: relative; }
+#home::before {
+    content: ""; position: absolute; inset: -40px -10% auto auto; width: 520px; height: 520px; z-index: -1;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+    pointer-events: none;
+}
+.hero-text h1 { font-size: clamp(34px, 6vw, 56px); }
+.hero-text > p:not(.eyebrow) { font-size: 17px; max-width: 520px; }
+.hero-image { position: relative; width: 320px; }
+.hero-image::before {
+    content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 2px solid var(--accent);
+    border-radius: 20px; z-index: 0; opacity: .7;
+}
+.hero-image img { position: relative; z-index: 1; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 15%; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; min-width: 110px; }
+.stat b { display: block; color: var(--accent); font-size: 24px; line-height: 1.2; }
+.stat small { color: var(--muted); font-size: 13px; }
+
+.eyebrow::before { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--accent); vertical-align: middle; margin-right: 10px; }
+
+.card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,0,0,.25); }
+
+.grid .card { display: flex; flex-direction: column; height: 100%; }
+.grid { align-items: stretch; }
+.media { aspect-ratio: 16 / 9; object-fit: cover; }
+.btn-row { margin-top: auto; padding-top: 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.chips span { background: var(--chip); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 12.5px; color: var(--accent); }
+
+.btn { transition: transform .15s ease, opacity .15s ease; }
+.btn:hover { transform: translateY(-2px); opacity: .92; }
+.btn-outline:hover { background: var(--accent); color: var(--accent-ink); }
+
+.skills span { transition: border-color .15s, transform .15s; }
+.skills span:hover { border-color: var(--accent); transform: translateY(-2px); }
+.skills span { color: var(--text); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .card:hover, .btn:hover { transform: none; } }
+
+@media (max-width: 750px) {
+    .hero-image { width: 100%; max-width: 300px; margin: 0 auto 14px; }
+    #home::before { width: 320px; height: 320px; inset: -20px -20% auto auto; }
+}
+</style>
+
+<body>
+
+<header>
+    <div class="bar">
+        <a href="#home" class="logo">Mostafa<span>.</span></a>
+
+        <nav aria-label="Sections">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <button class="theme-btn" id="themeBtn" type="button">Light mode</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- 1. HOME -->
+    <section id="home" class="page">
+        <div class="hero">
+            <div class="hero-text">
+                <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+                <h1>Hi, I'm <span>Mostafa Anany</span></h1>
+                <h2>Aspiring AI Engineer</h2>
+                <p>
+                    I build practical Machine Learning solutions and explore
+                    AI Automation, Data Analysis, and intelligent applications.
+                </p>
+                <a href="#projects" class="btn">Explore Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+                <div class="stats">
+                    <div class="stat"><b>3</b><small>ML Projects</small></div>
+                    <div class="stat"><b>Python</b><small>Main language</small></div>
+                    <div class="stat"><b>2028</b><small>Graduation</small></div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="img/photo.jpg" alt="Portrait of Mostafa Anany" width="900" height="1200">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="page">
+        <p class="eyebrow">GET TO KNOW ME</p>
+        <h1>About <span>Me</span></h1>
+
+        <div class="card">
+            <p>
+                I'm an aspiring AI Engineer focused on building practical
+                AI and Machine Learning solutions using Python.
+            </p>
+            <p>
+                My interests include Machine Learning, Deep Learning,
+                AI Automation, and Data Analysis. I enjoy learning through
+                hands-on projects, experimenting with new technologies,
+                and turning ideas into practical solutions.
+            </p>
+            <p>
+                I'm currently developing my skills by working on end-to-end
+                projects, from data preprocessing and feature engineering
+                to model development, evaluation, and deployment.
+            </p>
+            <p>
+                I'm always open to learning, collaborating, and connecting
+                with people in AI, Machine Learning, and technology.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. EDUCATION -->
+    <section id="education" class="page">
+        <p class="eyebrow">MY ACADEMIC BACKGROUND</p>
+        <h1>My <span>Education</span></h1>
+
+        <div class="card">
+            <span class="tag">Expected Graduation: 2028</span>
+            <h2>Faculty of Computers and Information</h2>
+            <h3>Zagazig University, Egypt</h3>
+            <p><strong>Department:</strong> Computer Science</p>
+            <p>
+                Building a foundation in programming, algorithms,
+                data structures, databases, and computer science concepts.
+            </p>
+        </div>
+    </section>
+
+    <!-- 4. SKILLS -->
+    <section id="skills" class="page">
+        <p class="eyebrow">WHAT I WORK WITH</p>
+        <h1>My <span>Skills</span></h1>
+
+        <div class="card">
+            <h2>Technical Skills</h2>
+            <div class="skills">
+                <span>Python</span>
+                <span>C++</span>
+                <span>SQL</span>
+                <span>Pandas</span>
+                <span>NumPy</span>
+                <span>Scikit-learn</span>
+                <span>Matplotlib</span>
+                <span>Seaborn</span>
+                <span>Data Cleaning</span>
+                <span>Exploratory Data Analysis</span>
+                <span>Data Preprocessing</span>
+                <span>Feature Engineering</span>
+                <span>Classification</span>
+                <span>Regression</span>
+                <span>Model Evaluation</span>
+                <span>Imbalanced Data</span>
+                <span>Jupyter Notebook</span>
+                <span>Git &amp; GitHub</span>
+                <span>Streamlit</span>
+                <span>Machine Learning</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Soft Skills</h2>
+            <div class="skills">
+                <span>Problem Solving</span>
+                <span>Communication</span>
+                <span>Teamwork</span>
+                <span>Time Management</span>
+                <span>Continuous Learning</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Languages</h2>
+            <p><strong>Arabic:</strong> Native</p>
+            <p><strong>English:</strong> Intermediate</p>
+        </div>
+    </section>
+
+    <!-- 5. EXPERIENCE -->
+    <section id="experience" class="page">
+        <p class="eyebrow">MY LEARNING JOURNEY</p>
+        <h1>Training &amp; <span>Experience</span></h1>
+
+        <div class="card">
+            <span class="tag">August – October</span>
+            <h2>Machine Learning for Data Analysis</h2>
+            <h3>National Telecommunication Institute (NTI)</h3>
+            <p>
+                Participated in training focused on Machine Learning
+                concepts and data analysis.
+            </p>
+            <p>
+                <strong>Focus areas:</strong> Data preparation,
+                model development, and understanding ML workflows.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Ongoing</span>
+            <h2>Personal Machine Learning Projects</h2>
+            <p>
+                Developing projects to improve skills in exploratory data
+                analysis, preprocessing, model training, evaluation,
+                and deployment.
+            </p>
+            <p>
+                Selected projects: Credit Card Fraud Detection,
+                Telco Customer Churn, and Chronic Kidney Disease (CKD) Prediction.
+            </p>
+            <a href="#projects" class="text-link">View Projects →</a>
+        </div>
+    </section>
+
+    <!-- 6. SERVICES -->
+    <section id="services" class="page">
+        <p class="eyebrow">HOW I CAN HELP</p>
+        <h1>My <span>Services</span></h1>
+
+        <div class="grid">
+            <article class="card">
+                <img class="media" src="img/service-data-analysis.svg" alt="Illustration of a bar and line chart for data analysis" width="1000" height="560" loading="lazy">
+                <h2>Data Analysis &amp; Visualization</h2>
+                <p><strong>Problem:</strong> Raw data can be difficult to understand.</p>
+                <p>
+                    <strong>Service:</strong> Clean data, explore patterns,
+                    and create visualizations that support decision-making.
+                </p>
+                <p><strong>Tools:</strong> Python, Pandas, NumPy, Matplotlib, Seaborn.</p>
+                <a href="#projects" class="text-link">Related projects →</a>
+            </article>
+
+            <article class="card">
+                <img class="media" src="img/service-machine-learning.svg" alt="Illustration of a machine learning pipeline from data to evaluation" width="1000" height="560" loading="lazy">
+                <h2>Machine Learning Models</h2>
+                <p><strong>Problem:</strong> Businesses need data-driven predictions.</p>
+                <p>
+                    <strong>Service:</strong> Prepare datasets, train models,
+                    compare results, and evaluate performance.
+                </p>
+                <p><strong>Tools:</strong> Python, Pandas, Scikit-learn.</p>
+                <a href="#projects" class="text-link">Related projects →</a>
+            </article>
+
+            <article class="card">
+                <img class="media" src="img/service-ai-automation.svg" alt="Illustration of an automated workflow from trigger to done" width="1000" height="560" loading="lazy">
+                <h2>AI Automation</h2>
+                <p><strong>Problem:</strong> Repetitive workflows take time.</p>
+                <p>
+                    <strong>Service:</strong> Explore workflow automation
+                    and AI-assisted solutions for specific needs.
+                </p>
+                <p><strong>Tools:</strong> n8n and AI integrations, depending on the project.</p>
+                <a href="#contact" class="text-link">Discuss a project →</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- 7. PROJECTS -->
+    <section id="projects" class="page">
+        <p class="eyebrow">SELECTED WORK</p>
+        <h1>My <span>Projects</span></h1>
+
+        <div class="grid three">
+            <article class="card">
+                <img class="media" src="img/fraud.jpg" alt="Cover for the Credit Card Fraud Detection project" width="1100" height="631" loading="lazy">
+                <h2>Credit Card Fraud Detection</h2>
+                <p>
+                    A classification project focused on identifying
+                    potentially fraudulent transactions in an imbalanced dataset.
+                </p>
+                <p>
+                    <strong>Workflow:</strong> EDA, preprocessing, scaling,
+                    training-data resampling, model comparison, and evaluation.
+                </p>
+                <div class="chips"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>SMOTE</span></div>
+                <p>
+                    <strong>Metrics:</strong> Precision, Recall, F1-score,
+                    ROC-AUC, and PR-AUC.
+                </p>
+                <div class="btn-row">
+                    <a class="btn" href="https://github.com/mosta3aGam2L/Fraud-Detection-Learner" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="media" src="img/churn.jpg" alt="Screenshot of the Customer Churn Prediction app" width="1096" height="817" style="object-position: top;" loading="lazy">
+                <h2>Telco Customer Churn Prediction</h2>
+                <p>
+                    A classification project to predict whether a customer
+                    may leave a telecom service.
+                </p>
+                <p>
+                    <strong>Workflow:</strong> Data cleaning, preprocessing,
+                    categorical encoding, model training, and evaluation.
+                </p>
+                <div class="chips"><span>Python</span><span>Pandas</span><span>Scikit-learn</span></div>
+                <p>
+                    <strong>Goal:</strong> Study customer churn patterns
+                    and evaluate a predictive model.
+                </p>
+                <div class="btn-row">
+                    <a class="btn" href="https://github.com/mosta3aGam2L/churn-app" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="btn btn-outline" href="https://churn-app1-prediction.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="media" src="img/ckd.jpg" alt="Screenshot of the Chronic Kidney Disease Predictor app" width="1195" height="895" style="object-position: top;" loading="lazy">
+                <h2>Chronic Kidney Disease (CKD) Prediction</h2>
+                <p>
+                    A two-stage prediction app: first classify a patient as
+                    healthy or diseased from clinical measurements, then
+                    estimate the CKD stage. The interface is bilingual (English / Arabic).
+                </p>
+                <p>
+                    <strong>Workflow:</strong> Data cleaning, handling missing
+                    values, preprocessing, model training, and evaluation.
+                </p>
+                <div class="chips"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Streamlit</span></div>
+                <p>
+                    <strong>Goal:</strong> Turn the model into a simple app
+                    that supports early detection of CKD.
+                </p>
+                <div class="btn-row">
+                    <a class="btn" href="https://github.com/mosta3aGam2L" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="btn btn-outline" href="https://ckd-medical-project.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section id="contact" class="page">
+        <p class="eyebrow">LET'S CONNECT</p>
+        <h1>Contact <span>Me</span></h1>
+
+        <div class="card">
+            <h2>Get in Touch</h2>
+            <p>
+                I'm open to learning opportunities, collaboration,
+                and discussions about AI, Machine Learning, and Data Analysis.
+            </p>
+
+            <div class="social">
+                <a class="icon-btn" href="https://www.linkedin.com/in/mostafa-anany-eng" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a class="icon-btn" href="https://github.com/mosta3aGam2L" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+                </a>
+                <a class="icon-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mostafagamalanany@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+                <a class="icon-btn" href="https://wa.me/201102612011" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <a href="#home" class="btn">Back to top ↑</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Mostafa Anany. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeBtn");
+    var lightMq = window.matchMedia("(prefers-color-scheme: light)");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function current() {
+        return root.getAttribute("data-theme") || (lightMq.matches ? "light" : "dark");
+    }
+    function updateLabel() {
+        btn.textContent = current() === "dark" ? "Light mode" : "Dark mode";
+    }
+    try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    } catch (e) {}
+    updateLabel();
+    btn.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        updateLabel();
+    });
+    if (lightMq.addEventListener) lightMq.addEventListener("change", updateLabel);
+
+    var links = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+    var sections = Array.prototype.slice.call(document.querySelectorAll(".page"));
+
+    function setActive(id) {
+        links.forEach(function (l) {
+            l.classList.toggle("active", l.getAttribute("href") === "#" + id);
+        });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            var target = document.getElementById(a.getAttribute("href").slice(1));
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+            setActive(target.id);
+        });
+    });
+
+    if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+        }, { rootMargin: "-40% 0px -55% 0px" });
+        sections.forEach(function (s) { io.observe(s); });
+    }
+
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(".card, .stat"));
+    revealEls.forEach(function (el) { el.classList.add("reveal"); });
+    if ("IntersectionObserver" in window) {
+        var ro = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { ro.observe(el); });
+    } else {
+        revealEls.forEach(function (el) { el.classList.add("in"); });
+    }
+})();
+</script>
+
+</body></html>
